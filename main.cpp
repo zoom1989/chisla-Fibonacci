@@ -1,18 +1,12 @@
 #include <iostream>
-#include <vector>
 
-// Функция для построения последовательности Фибоначчи (итеративный подход)
-std::vector<unsigned long long> generateFibonacci(int n) {
-    std::vector<unsigned long long> fib;
-
-    if (n >= 1) fib.push_back(0);
-    if (n >= 2) fib.push_back(1);
-
-    for (int i = 2; i < n; i++) {
-        fib.push_back(fib[i - 1] + fib[i - 2]);
-    }
-
-    return fib;
+// Рекурсивная функция для вычисления числа Фибоначчи
+// Используем unsigned long long для хранения больших чисел (до 2^64-1)
+unsigned long long fibonacci(int n) {
+    if (n <= 0) return 0;
+    if (n == 1) return 0;
+    if (n == 2) return 1;
+    return fibonacci(n - 1) + fibonacci(n - 2);
 }
 
 int main() {
@@ -21,11 +15,9 @@ int main() {
     std::cout << "Vvedite chislo: ";
     std::cin >> num;
 
-    std::vector<unsigned long long> fibonacci = generateFibonacci(num);
-
     std::cout << "Chisla Fibonacci: ";
-    for (int i = 0; i < num; i++) {
-        std::cout << fibonacci[i] << " ";
+    for (int i = 1; i <= num; i++) {
+        std::cout << fibonacci(i) << " ";
     }
     std::cout << std::endl;
 
